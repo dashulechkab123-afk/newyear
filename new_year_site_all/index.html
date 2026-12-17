@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#dff3ff">
+  <title>Для моего котика ♡</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <div class="snow" aria-hidden="true"></div>
+  <div class="page-glow glow-one"></div><div class="page-glow glow-two"></div>
+
+  <main class="shell">
+    <div class="music-player card">
+    <div class="music-cover">☾</div>
+
+    <div class="music-info">
+        <strong>Space Song</strong>
+        <span>Beach House</span>
+    </div>
+
+    <button id="musicBtn" class="music-btn">
+        ▶
+    </button>
+
+    <audio id="backgroundMusic" loop>
+        <source src="space-song.mp3" type="audio/mpeg">
+    </audio>
+</div>
+    <div class="topline"><span>✧ маленькое новогоднее чудо ✧</span><span>для одного особенного котика</span></div>
+
+    <section class="hero card">
+      <div class="stars" aria-hidden="true">✦　·　✧　　✦　·</div>
+      <div class="cat-badge" aria-hidden="true"><span class="cat-ears">⌃　⌃</span><span class="cat-face"> ฅ^•ﻌ•^ฅ </span><span class="cat-scarf">♡</span></div>
+      <p class="eyebrow">письмо от твоей Хозяйки</p>
+      <h1>С Новым годом,<br><em>мой котик!</em></h1>
+      <p class="intro">Кажется, у меня для тебя кое-что приготовлено.<br>Устраивайся поудобнее и открывай наше маленькое чудо.</p>
+      <button class="primary-btn" id="startBtn">Открыть волшебство <span>✧</span></button>
+      <div class="tiny-note">P.S. обнимательное настроение обязательно</div>
+    </section>
+
+    <section class="countdown card"><div><p class="eyebrow">до нового года осталось</p><h2 id="countdown">Считаем снежинки...</h2></div><div class="count-icon" aria-hidden="true">❄</div></section>
+
+    <section class="section" id="surprises">
+      <div class="section-heading"><span>01 / маленькие сюрпризы</span><h2>Выбери свой подарок</h2><p>Каждая коробочка хранит кое-что для тебя.</p></div>
+      <div class="gift-grid">
+        <button class="gift-card" data-gift="letter"><span class="gift-art">🎁</span><b>Письмецо</b><small>от Хозяйки</small></button>
+        <button class="gift-card" data-gift="wish"><span class="gift-art">🎀</span><b>Предсказание</b><small>на 2027 год</small></button>
+        <button class="gift-card" data-gift="secret"><span class="gift-art">🧸</span><b>Секретик</b><small>только для тебя</small></button>
+      </div>
+      <div class="reveal card" id="reveal" aria-live="polite"><div class="reveal-sparkle">✧</div><p>Твой сюрприз появится здесь...</p></div>
+    </section>
+
+    <section class="section story card" id="storySection">
+      <div class="section-heading"><span>02 / наша маленькая история</span><h2>Пройди нашу сказку</h2><p>Выбирай ответы — и двигайся дальше.</p></div>
+      <div class="story-stage" id="storyStage" aria-live="polite">
+        <div class="story-emoji" id="storyEmoji">🌙</div><h3 id="storyTitle">Однажды зимним вечером...</h3><p id="storyText">Один особенный котик нашёл маленькое письмо от своей Хозяйки.</p>
+        <div class="story-actions" id="storyActions"><button class="primary-btn" id="storyNext">Начать историю ♡</button></div>
+      </div>
+    </section>
+
+    <section class="section quest card" id="questSection">
+      <div class="section-heading"><span>03 / секретная миссия</span><h2>Новогодний квест</h2><p>Выполни три маленьких задания и открой финальный секрет.</p></div>
+      <div class="quest-progress"><span id="questProgressText">Задание 1 из 3</span><div class="progress-track"><div id="questProgressBar"></div></div></div>
+      <div class="quest-box"><div class="quest-emoji" id="questEmoji">🔎</div><h3 id="questTitle">Найди секретного котика</h3><p id="questText">Он спрятался где-то на этой страничке. Подсказка: ищи маленькую лапку.</p><button class="primary-btn" id="questHintBtn">Подсказка</button></div>
+      <p class="quest-feedback" id="questFeedback" aria-live="polite"></p>
+    </section>
+
+    <section class="section fortune card" id="fortuneSection">
+      <div class="section-heading"><span>04 / предсказание</span><h2>Что принесёт 2027?</h2><p>Нажми на шарик и узнай своё маленькое предсказание.</p></div>
+      <button class="fortune-ball" id="fortuneBtn" aria-label="Получить предсказание">🔮<span>нажми</span></button>
+      <p class="fortune-result" id="fortuneResult" aria-live="polite">Твоё предсказание ждёт...</p>
+    </section>
+
+    <section class="section memory card">
+      <div class="section-heading"><span>05 / наши словечки</span><h2>Ну а как иначе-то?</h2></div>
+      <p class="memory-quote">«Ну а как иначе-то?»</p>
+      <p class="memory-text">И правда. Как иначе, если можно вместе смеяться над своими фразочками, придумывать маленькие традиции и делать делишки — например, загадывать желания, выбирать самые вкусные мандаринки и строить планы на целый год.</p>
+    </section>
+
+    <section class="final card" id="finalSection">
+      <div class="final-snow">❄　✧　❄</div><p class="eyebrow">самое главное</p><h2>Пусть новый год<br>будет добрым к тебе.</h2>
+      <p>Пусть в нём будет побольше поводов улыбаться, уютных вечеров, исполнения желаний и моментов, которые захочется сохранить в памяти.</p>
+      <p class="signature">Твоя Хозяйка ♡</p>
+      <button class="secondary-btn" id="confettiBtn">Запустить снежное чудо ❄</button>
+      <button class="secondary-btn" id="snowToggleBtn">Включить красивый снег</button>
+      <button class="secondary-btn" id="finalSecretBtn">Открыть самое последнее послание ♡</button>
+    </section>
+    <footer>сделано с нежностью и щепоткой зимнего волшебства ♡</footer>
+  </main>
+
+  <button class="hidden-cat" id="hiddenCat" aria-label="Секретный котик">🐾</button>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box card"><button class="close" id="closeModal" aria-label="Закрыть">×</button><div class="modal-icon">💌</div><h2 id="modalTitle">Для тебя</h2><p id="modalText"></p><button class="primary-btn" id="modalOk">Ура! ♡</button></div></div>
+  <script src="script.js"></script>
+</body>
+</html>
